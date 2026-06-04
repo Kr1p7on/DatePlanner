@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    margin-top: 100px;
+}
+
+h1, h2 {
+    color: white;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    position: absolute;
+    transition: top 0.25s ease, left 0.25s ease;
+}
+</style>
+
+<div class="container">
+    <h1>💌 I have a question for you...</h1>
+    <h2>Will you be my date? 💖</h2>
+
+    <div style="margin-top: 50px;">
+        <button id="yesBtn" onclick="goYes()">YES 💕</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 💔</button>
+    </div>
+</div>
+
+<script>
+function goYes() {
+    window.location.href = "/Date/Plan";
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+
+    const padding = 80;
+    const maxX = window.innerWidth - padding;
+    const maxY = window.innerHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>

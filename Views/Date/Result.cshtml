@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Result";
+}
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: pop 0.5s ease;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+.info {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.contact {
+    margin-top: 20px;
+    font-size: 14px;
+    color: gray;
+}
+
+@@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<div class="card">
+    <h1>💖 It’s a Date!</h1>
+
+    <div class="info">
+        <p><b>Date:</b> @TempData["DateAvailable"]</p>
+        <p><b>Idea:</b> @TempData["DateIdea"]</p>
+        <p><b>Food:</b> @TempData["FoodChoice"]</p>
+    </div>
+
+    <hr>
+
+    <h3>💌 Thank you for accepting</h3>
+    <p>I can’t wait for our date 😊</p>
+
+    <div class="contact">
+        📞 +63 915 334 2393 <br>
+        📧 coletanathan26@gmail.com
+    </div>
+</div>
